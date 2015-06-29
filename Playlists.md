@@ -10,6 +10,7 @@ var playlist = {
 ```
 
 The VideoCompositor plays playlists. These are JavaScript objects which represent a sequence of MediaSourceReferences to be played. The MediaSourceReference can point to one of a number of predefined media types, and you can also create custom MediaSources to be rendered into the final composition (so long as they present a set of expected functions). 
+
 Tracks are a list of MediaSourceRefernces. The MediaSourceRefernces on a track are played in sequence and multiple tracks can be playing at the same time. The rules for how these are rendered in the final output can be seen in the [[Rendering Behaviours | Rendering-Behaviours]] section of this wiki.
 
 ## Dynamically Appending To Playlists
