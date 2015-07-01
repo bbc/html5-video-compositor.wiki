@@ -54,7 +54,7 @@ Starts playing the current playlist. Stop will be called once the end of the pla
 Pauses the currently playing content.
 
 ### VideoCompositor.addEventListener()
-This is a shim to give the VideoCompositor DOM element like events. They following events are supported: play, pause, seek.
+This is a shim to give the VideoCompositor DOM element like events. They following events are supported: play, pause, seek, ended.
 
 ```JavaScript
 var canvas = document.getElementById('canvas');
@@ -72,6 +72,9 @@ videoCompositor.addEventListener("seek", function(time){
     console.log("Seeking to time ", time);
 });
 
+videoCompositor.addEventListener("ended", function(time){
+    console.log("Playlist finished ", time);
+});
 ```
 
 
