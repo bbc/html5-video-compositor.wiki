@@ -4,7 +4,7 @@
 var playlist = {
     "tracks":[
         [{type:"image", src:"assets/aston.png", start:0, duration:10, id:"aston"}],
-        [{type:"vide0", src:"assets/title.mp4", start:0, duration:2, id:"title"},{type:"video", src:"assets/title.mp4", start:2, duration:8, id:"clip1"}]
+        [{type:"video", src:"assets/title.mp4", start:0, duration:2, id:"title"},{type:"video", src:"assets/title.mp4", start:2, duration:8, id:"clip1"}]
     ]
 }
 ```
