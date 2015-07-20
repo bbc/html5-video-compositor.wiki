@@ -13,6 +13,56 @@ The VideoCompositor plays playlists. These are JavaScript objects which represen
 
 Tracks are a list of MediaSourceRefernces. The MediaSourceRefernces on a track are played in sequence and multiple tracks can be playing at the same time. The rules for how these are rendered in the final output can be seen in the [[Rendering Behaviours | Rendering-Behaviours]] section of this wiki.
 
+## Effects
+Effects are GLSL shaders that get applied to the MediaSource as it is being rendered onto the final output canvas. There are a number of predefined effects available as static properties of the VideoCompositor class.
+
+The following example applies a predefined green-screen filter to the MediaSource with ID "clip1".
+
+```JavaScript
+var playlist = {
+    "tracks":[
+        [{type:"video", src:"assets/title.mp4", start:0, duration:2, id:"title"},{type:"video", src:"assets/clip1.mp4", start:2, duration:8, id:"clip1"}]
+    ]
+    "effects":{
+        "greenscreen-filter":{  //This is a user specified label for the effect, it must be unique
+            "inputs":["clip1"], //This is the MediaSource to act upon, this can be a list to run multiple MediaSources through the same shaders.
+            "effect":VideoCompositor.Effects.GREENSCREEN //This is one of the predefined shaders available from the VideoCompositor.
+        }
+    }
+}
+```
+
+The following playlist demonstrates a simple custom bit-crunching shader effect:
+
+```JavaScript
+var playlist = {
+    "tracks":[
+        [{type:"video", src:"assets/title.mp4", start:0, duration:2, id:"title"},{type:"video", src:"assets/clip1.mp4", start:2, duration:8, id:"clip1"}]
+    ]
+    "effects":{
+        "bitcrunch-filter":{
+            "id":"bitcrunch-filter", //A Unique ID used inside the VideoCompositor to cache shader programs.
+            "fragmentShader":"\ //Specify the fragment shader.
+                precision mediump float;\
+                uniform sampler2D u_image;\
+                varying vec2 v_texCoord;\
+                void main(){\
+                    vec4 pixel = texture2D(u_image, v_texCoord);\
+                    pixel = floor(pixel*vec4(8.0,8.0,8.0,8.0));\
+                    pixel = pixel/vec4(8.0,8.0,8.0,8.0);\
+                    gl_FragColor = pixel*vec4(1.0,1.0,1.0,1.0);\
+                }"
+            }
+    }
+}
+```
+
+**Current Limitations**
+* Only one effect per track.
+* API is still in-flux.
+* No way to pass properties into shader.
+* No more than one texture input per effect shader.
+
 ## Dynamically Appending To Playlists
 
 MediaSourceReferences can be dynamically appended to Playlists and the [[VideoCompositor | VideoCompositor-API]] should be able to handle dynamically loading the content in. Due to the [[VideoCompositors | VideoCompositor-API]] look-ahead loading mechanism the sooner MediaSourceReferences can be appended to the playlist the better.
