@@ -31,6 +31,8 @@ The video compositor constructor takes a canvas element as it's one parameter. T
 The current playhead position through the currently playing playlist. This can be set in order to seek to a given position in a playlist.
 
 ### VideoCompositor.playlist
+See [[Playlists | Playlists]] for full documentation.
+
 This provides access to the current playlist. Content can be added/removed to the playlist dynamically at play time. Removing a currently playing media source or a media source which is currently pre-loading may result in undefined behavior. The set playlist is run through the playlist validator to make sure it's OK.
 
 ```JavaScript
