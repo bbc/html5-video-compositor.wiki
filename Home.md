@@ -17,5 +17,6 @@ These are the things which will not be implemented by the html5-video-compositor
 * [[Quick Start Guide|Quick-Start-Guide]]
 * [[VideoCompositor API|VideoCompositor-API]]
 * [[Playlists|Playlists]]
+* [[Effects|Effects]]
 * [[Rendering Behaviour|Rendering-Behaviours]]
 * [[Video Preparation Tips|Video-Preparation-Tips]]

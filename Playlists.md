@@ -14,6 +14,8 @@ The VideoCompositor plays playlists. These are JavaScript objects which represen
 Tracks are a list of MediaSourceRefernces. The MediaSourceRefernces on a track are played in sequence and multiple tracks can be playing at the same time. The rules for how these are rendered in the final output can be seen in the [[Rendering Behaviours | Rendering-Behaviours]] section of this wiki.
 
 ## Effects
+For full documentation please see the [[Effects|Effects]] page.
+
 Effects are GLSL shaders that get applied to the MediaSource as it is being rendered onto the final output canvas. There are a number of predefined effects available as static properties of the VideoCompositor class.
 
 The following example applies a predefined green-screen filter to the MediaSource with ID "clip1".
@@ -32,35 +34,9 @@ var playlist = {
 }
 ```
 
-The following playlist demonstrates a simple custom bit-crunching shader effect:
-
-```JavaScript
-var playlist = {
-    "tracks":[
-        [{type:"video", src:"assets/title.mp4", start:0, duration:2, id:"title"},{type:"video", src:"assets/clip1.mp4", start:2, duration:8, id:"clip1"}]
-    ]
-    "effects":{
-        "bitcrunch-filter":{
-            "id":"bitcrunch-filter", //A Unique ID used inside the VideoCompositor to cache shader programs.
-            "fragmentShader":"\ //Specify the fragment shader.
-                precision mediump float;\
-                uniform sampler2D u_image;\
-                varying vec2 v_texCoord;\
-                void main(){\
-                    vec4 pixel = texture2D(u_image, v_texCoord);\
-                    pixel = floor(pixel*vec4(8.0,8.0,8.0,8.0));\
-                    pixel = pixel/vec4(8.0,8.0,8.0,8.0);\
-                    gl_FragColor = pixel*vec4(1.0,1.0,1.0,1.0);\
-                }"
-            }
-    }
-}
-```
-
 **Current Limitations**
 * Only one effect per track.
 * API is still in-flux.
-* No way to pass properties into shader.
 * No more than one texture input per effect shader.
 
 ## Dynamically Appending To Playlists
