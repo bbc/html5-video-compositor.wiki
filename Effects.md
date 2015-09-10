@@ -44,8 +44,7 @@ var playlist = {
                         v_duration = duration;\     // This makes the duration parameter accessible in the fragment shader
                         gl_Position = vec4(vec2(2.0,2.0)*a_position-vec2(1.0, 1.0), 0.0, 1.0);\
                         v_texCoord = a_texCoord;\
-                    }",
-                ",    
+                    }",  
                 "fragementShader"  : "\             // GLSL code for the fragment shader, this shader draws each pixel with no modification
                     precision mediump float;\
                     uniform sampler2D u_image;\
