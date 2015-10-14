@@ -13,6 +13,21 @@ The VideoCompositor plays playlists. These are JavaScript objects which represen
 
 Tracks are a list of MediaSourceRefernces. The MediaSourceRefernces on a track are played in sequence and multiple tracks can be playing at the same time. The rules for how these are rendered in the final output can be seen in the [[Rendering Behaviours | Rendering-Behaviours]] section of this wiki.
 
+## Format of a MediaSourceReference
+A MediaSourceReference is used to instantiate a MediaSource internally in the VideoCompositor. It is a javascript object of the following format:
+
+```JavaScript
+{
+    id:"title",             //A unique ID used to identify the created MediaSource
+    type:"video",           //A type can be either 'canvas', 'video', or 'image'
+    src:"assets/title.mp4", //A URL to load the media from, only works for 'image' and 'video' types.  (See Element vs Source below) 
+    start:0,                //The time at which to start playing the created MediaSource 
+    sourceStart: 10         //Only applicable to type 'video', the time from within the source file to start playing.
+    duration:2              //How long to display the created MediaSource for.
+}
+```
+
+
 ## Effects
 For full documentation please see the [[Effects|Effects]] page.
 
@@ -65,10 +80,7 @@ You might want to create a MediaSourceReference with an element property when th
 A MediaSource is an object which is (usually) created internally by the VideoCompositor to wrap a range of media elements in a set of base functionality (play, pause, seek, loading etc.). These are created dynamically as the playlist is being played by the VideoCompositor, and cleanly destroyed once they are done with (textures released etc.). A MediaSourceReference is a description of a MediaSource which lives on a timeline, it is the data used by the VideoCompositor to create/destroy a MediaSource object.
 
 
-# MediaSourceReference API
-
-
-# MediaSource API - UNIMPLEMENTED
+# MediaSource Listner API
 In order for a custom media source to be played by the [[VideoCompositor| VideoCompositor-API]] it must support the following methods on an instance.
 play()
 pause()
