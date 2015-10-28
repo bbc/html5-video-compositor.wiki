@@ -6,7 +6,6 @@ In video editing terms an EDL defines the points at which to cut and assemble vi
 
 ## Starting points
 * [[Quick Start Guide|Quick-Start-Guide]]
-* [[VideoCompositor API|VideoCompositor-API]]
 * [[Playlists|Playlists]]
 * [[Effects|Effects]]
 * [[Rendering Behaviour|Rendering-Behaviours]]

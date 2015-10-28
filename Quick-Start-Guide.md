@@ -2,7 +2,7 @@
 
 The latest built version of the VideoCompositor lives in the /dist directory of the root of the project. Include this in your HTML to begin using the library.
 
-To set up a [[video compositor|VideoCompositor-API]] you need a canvas element to render the final output to and to create a [[playlist|Playlists]] for the content which you wish to play.
+To set up a video compositor you need a canvas element to render the final output to and to create a [[playlist|Playlists]] for the content which you wish to play.
 Once that is done the content can be played/paused by calling methods on the video compositor instance and seeking can be done by setting the currentTime attribute of the video compositor instance.
 
 

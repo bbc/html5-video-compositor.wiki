@@ -56,7 +56,7 @@ var playlist = {
 
 ## Dynamically Appending To Playlists
 
-MediaSourceReferences can be dynamically appended to Playlists and the [[VideoCompositor | VideoCompositor-API]] should be able to handle dynamically loading the content in. Due to the [[VideoCompositors | VideoCompositor-API]] look-ahead loading mechanism the sooner MediaSourceReferences can be appended to the playlist the better.
+MediaSourceReferences can be dynamically appended to Playlists and the VideoCompositor should be able to handle dynamically loading the content in. Due to the VideoCompositors look-ahead loading mechanism the sooner MediaSourceReferences can be appended to the playlist the better.
 
 ## Track - Rules
 
@@ -81,7 +81,7 @@ A MediaSource is an object which is (usually) created internally by the VideoCom
 
 
 # MediaSource Listner API
-In order for a custom media source to be played by the [[VideoCompositor| VideoCompositor-API]] it must support the following methods on an instance.
+In order for a custom media source to be played by the VideoCompositor it must support the following methods on an instance.
 play()
 pause()
 seek()
