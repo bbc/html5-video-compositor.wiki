@@ -24,19 +24,25 @@ var listener = {
          * renderParameters is a number of parameters which affect the currently rendered item.
          * by default renderParameters has the following properties:
          * renderParameters.duration    - how long the media source is rendered for
-        */ renderParameters.progress   - a normalised value representing the progress through the playback of the MediaSource
-
+         * renderParameters.progress   - a normalised value representing the progress through the playback of the MediaSource
+         */
         //calculate the time in seconds through playing this MediaSource
         var time = renderParameters.duration * renderParameters.progress
     },
     
     play: function(mediaSource){
-        //called anytime play is called on the underlying MediaSource
+        //called anytime play is called on the MediaSource
     },
-
+    pause : function(mediaSource){
+        //called anytime a pause is called on the MediaSource
+    },
     seek : function(mediaSource, seekTime){
         //seekTime is relative to the position on the timeline of the MediaSource being listened to.
-    }
+    },
+
+    load : function(mediaSource){
+        //called when this MediaSource is triggered to load by the internal scheduling system.
+    },
 
 
 }
