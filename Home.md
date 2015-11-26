@@ -10,3 +10,4 @@ In video editing terms an EDL defines the points at which to cut and assemble vi
 * [[Effects|Effects]]
 * [[Rendering Behaviour|Rendering-Behaviours]]
 * [[Video Preparation Tips|Video-Preparation-Tips]]
+* [[Synchronising Content|Synchronising-Content]]
